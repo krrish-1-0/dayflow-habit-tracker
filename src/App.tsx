@@ -62,30 +62,34 @@ export default function App() {
     <ErrorBoundary>
       <div className="min-h-screen bg-[var(--bg)]">
         {/* top bar */}
-        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-4">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
+        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl">
+          <div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#5e6ad2] to-[#7c87eb] text-white shadow-sm">
               <NotebookPen size={15} />
             </span>
-            <span className="text-[13px] font-semibold tracking-tight text-[var(--text)]">DayFlow</span>
+            <span className="text-[14px] font-semibold tracking-tight text-[var(--text)]">DayFlow</span>
 
             {/* desktop tabs */}
-            <nav className="ml-4 hidden items-center gap-0.5 sm:flex" aria-label="Main">
-              {TABS.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => setTab(t.id)}
-                  aria-current={tab === t.id ? "page" : undefined}
-                  className={cn(
-                    "min-h-9 rounded-md px-2.5 text-[13px] font-medium transition-colors",
-                    tab === t.id
-                      ? "bg-[var(--surface-2)] text-[var(--text)]"
-                      : "text-[var(--muted)] hover:text-[var(--text)]",
-                  )}
-                >
-                  {t.label}
-                </button>
-              ))}
+            <nav className="ml-4 hidden items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/70 p-0.5 sm:flex" aria-label="Main">
+              {TABS.map((t) => {
+                const Icon = t.icon;
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => setTab(t.id)}
+                    aria-current={tab === t.id ? "page" : undefined}
+                    className={cn(
+                      "inline-flex min-h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-all",
+                      tab === t.id
+                        ? "bg-[var(--surface)] text-[var(--text)] shadow-sm"
+                        : "text-[var(--muted)] hover:text-[var(--text)]",
+                    )}
+                  >
+                    <Icon size={14} strokeWidth={1.8} />
+                    {t.label}
+                  </button>
+                );
+              })}
             </nav>
 
             <div className="flex-1" />
@@ -93,7 +97,7 @@ export default function App() {
             <button
               onClick={() => update({ theme: dark ? "light" : "dark" })}
               aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-              className="flex h-9 w-9 items-center justify-center rounded-md text-[var(--muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 text-[var(--muted)] transition-colors hover:text-[var(--text)]"
             >
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -101,7 +105,7 @@ export default function App() {
         </header>
 
         {/* page */}
-        <main className="mx-auto max-w-3xl px-4 pb-24 pt-5 sm:pb-10">
+        <main key={tab} className="anim-rise mx-auto max-w-4xl px-4 pb-24 pt-6 sm:pb-12">
           {tab === "notes" && <NotesPage notes={notes} />}
           {tab === "compare" && <ComparePage notes={notes} />}
           {tab === "track" && <TrackPage notes={notes} />}
