@@ -48,13 +48,34 @@ export default function NotesPage({ notes }: { notes: Note[] }) {
 
   return (
     <div>
-      {/* header */}
-      <div className="mb-4">
-        <h1 className="page-title">Notes</h1>
-        <p className="page-sub mt-0.5">
-          {notes.length} {notes.length === 1 ? "note" : "notes"} · {today.length} today
-          {sumMinutes(today) > 0 && ` · ${fmtMinutes(sumMinutes(today))} tracked today`}
-        </p>
+      {/* bold hero dashboard banner */}
+      <div className="mb-5 overflow-hidden rounded-2xl border border-indigo-400/25 bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-600 p-5 text-white shadow-lg">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center rounded-full bg-white/18 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+              Daily Snapshot
+            </span>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white">Your DayFlow Studio</h1>
+            <p className="mt-0.5 text-xs text-white/85">
+              {notes.length} {notes.length === 1 ? "note" : "notes"} logged · {today.length} today
+              {sumMinutes(today) > 0 && ` · ${fmtMinutes(sumMinutes(today))} tracked`}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="rounded-xl bg-black/20 px-3.5 py-2 text-center backdrop-blur-sm">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-white/75">Today</div>
+              <div className="tnum text-xl font-bold">{today.length}</div>
+            </div>
+            <div className="rounded-xl bg-black/20 px-3.5 py-2 text-center backdrop-blur-sm">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-white/75">Time</div>
+              <div className="tnum text-xl font-bold">{fmtMinutes(sumMinutes(today)) || "0m"}</div>
+            </div>
+            <div className="rounded-xl bg-black/20 px-3.5 py-2 text-center backdrop-blur-sm">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-white/75">Habits</div>
+              <div className="tnum text-xl font-bold">{new Set(today.map((n) => n.activity)).size}</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* composer */}
