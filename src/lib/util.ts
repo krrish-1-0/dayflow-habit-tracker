@@ -103,18 +103,11 @@ export function longestStreak(dates: Set<string>): number {
   return best;
 }
 
-/** Stable pleasant colour derived from the activity name. */
-const PALETTE = [
-  "#5e6ad2", "#0ea5e9", "#10b981", "#f59e0b", "#f97316",
-  "#ef4444", "#ec4899", "#8b5cf6", "#14b8a6", "#64748b",
-];
-
+/** Restrained single-accent color helper: emerald for constructive habits, neutral slate for drift/rest. */
 export function activityColor(name: string): string {
   const preset = presetFor(name);
   if (preset) return preset.color;
-  let h = 0;
-  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-  return PALETTE[h % PALETTE.length];
+  return "#059669";
 }
 
 export function initials(name: string): string {

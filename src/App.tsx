@@ -1,5 +1,5 @@
-import { Component, useState, type ReactNode } from "react";
-import { ArrowLeftRight, BarChart3, Moon, NotebookPen, Settings as SettingsIcon, Sun } from "lucide-react";
+import { Component, useEffect, useState, type ReactNode } from "react";
+import { ArrowLeftRight, BarChart3, Check, Moon, NotebookPen, Settings as SettingsIcon, Sun } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { useNotes } from "./db";
 import { usePrefs } from "./hooks";
@@ -29,7 +29,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   render() {
     if (this.state.error) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-3 p-8 text-center">
+        <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[var(--bg)] p-8 text-center">
           <h1 className="page-title">Something went wrong</h1>
           <p className="max-w-sm text-[13px] text-[var(--muted)]">
             Your notes are safe in this browser. Reloading usually fixes it.
@@ -48,64 +48,87 @@ export default function App() {
   const notes = useNotes();
   const { prefs, update } = usePrefs();
   const [tab, setTab] = useState<Tab>("notes");
-  const dark = document.documentElement.classList.contains("dark");
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  useEffect(() => {
+    const sync = () => {
+      const dark =
+        prefs.theme === "dark" ||
+        (prefs.theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      setIsDark(dark);
+    };
+    sync();
+    if (prefs.theme !== "system") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, [prefs.theme]);
 
   if (!notes) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--bg)]">
-        <div className="h-5 w-5 animate-pulse rounded-md bg-[var(--accent)]" />
+        <div className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
       </div>
     );
   }
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[var(--bg)]">
-        {/* top bar */}
-        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl">
-          <div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#5e6ad2] to-[#7c87eb] text-white shadow-sm">
-              <NotebookPen size={15} />
-            </span>
-            <span className="text-[14px] font-semibold tracking-tight text-[var(--text)]">DayFlow</span>
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+        {/* quiet top bar */}
+        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
+          <div className="mx-auto flex h-13 max-w-[840px] items-center justify-between gap-3 px-4">
+            <div className="flex items-center gap-5">
+              <button
+                onClick={() => setTab("notes")}
+                className="flex items-center gap-2 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[var(--accent-border)]">
+                  <Check size={13} strokeWidth={2.5} />
+                </span>
+                <span className="text-[14px] font-semibold tracking-[-0.02em] text-[var(--text)]">
+                  DayFlow
+                </span>
+              </button>
 
-            {/* desktop tabs */}
-            <nav className="ml-4 hidden items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/70 p-0.5 sm:flex" aria-label="Main">
-              {TABS.map((t) => {
-                const Icon = t.icon;
-                return (
-                  <button
-                    key={t.id}
-                    onClick={() => setTab(t.id)}
-                    aria-current={tab === t.id ? "page" : undefined}
-                    className={cn(
-                      "inline-flex min-h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-all",
-                      tab === t.id
-                        ? "bg-[var(--surface)] text-[var(--text)] shadow-sm"
-                        : "text-[var(--muted)] hover:text-[var(--text)]",
-                    )}
-                  >
-                    <Icon size={14} strokeWidth={1.8} />
-                    {t.label}
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="flex-1" />
+              {/* desktop tabs */}
+              <nav className="hidden items-center gap-0.5 sm:flex" aria-label="Main">
+                {TABS.map((t) => {
+                  const Icon = t.icon;
+                  const active = tab === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      onClick={() => setTab(t.id)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "relative inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition-colors",
+                        active
+                          ? "bg-[var(--surface-2)] text-[var(--text)]"
+                          : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]",
+                      )}
+                    >
+                      <Icon size={13.5} strokeWidth={active ? 2 : 1.7} />
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
 
             <button
-              onClick={() => update({ theme: dark ? "light" : "dark" })}
-              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 text-[var(--muted)] transition-colors hover:text-[var(--text)]"
+              onClick={() => update({ theme: isDark ? "light" : "dark" })}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              title={isDark ? "Light mode" : "Dark mode"}
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
             >
-              {dark ? <Sun size={16} /> : <Moon size={16} />}
+              {isDark ? <Sun size={14} strokeWidth={1.8} /> : <Moon size={14} strokeWidth={1.8} />}
             </button>
           </div>
         </header>
 
         {/* page */}
-        <main key={tab} className="anim-rise mx-auto max-w-4xl px-4 pb-24 pt-6 sm:pb-12">
+        <main key={tab} className="anim-rise mx-auto max-w-[840px] px-4 pb-24 pt-6 sm:pb-14 sm:pt-8">
           {tab === "notes" && <NotesPage notes={notes} />}
           {tab === "compare" && <ComparePage notes={notes} />}
           {tab === "track" && <TrackPage notes={notes} />}
@@ -119,17 +142,21 @@ export default function App() {
         >
           {TABS.map((t) => {
             const Icon = t.icon;
+            const active = tab === t.id;
             return (
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                aria-current={tab === t.id ? "page" : undefined}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors",
-                  tab === t.id ? "text-[var(--accent)]" : "text-[var(--muted)]",
+                  "relative flex min-h-14 flex-col items-center justify-center gap-1 text-[10.5px] font-medium transition-colors",
+                  active ? "text-[var(--accent-text)]" : "text-[var(--muted)]",
                 )}
               >
-                <Icon size={19} strokeWidth={1.6} />
+                {active && (
+                  <span className="absolute inset-x-5 top-0 h-[2px] rounded-b-full bg-[var(--accent)]" />
+                )}
+                <Icon size={18} strokeWidth={active ? 2 : 1.6} />
                 {t.label}
               </button>
             );
@@ -138,8 +165,15 @@ export default function App() {
 
         <Toaster
           position="bottom-center"
-          theme={dark ? "dark" : "light"}
-          toastOptions={{ style: { fontSize: "13px" } }}
+          theme={isDark ? "dark" : "light"}
+          toastOptions={{
+            style: {
+              fontSize: "13px",
+              background: "var(--surface)",
+              color: "var(--text)",
+              border: "1px solid var(--border-strong)",
+            },
+          }}
         />
       </div>
     </ErrorBoundary>

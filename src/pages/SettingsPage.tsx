@@ -1,9 +1,9 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Download, ShieldCheck, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button, ConfirmDialog, Segmented } from "../components/ui";
 import { clearAllNotes, importNotes } from "../db";
-import { download, notesToCsv, nowIso } from "../lib/util";
+import { download, fmtMinutes, notesToCsv, nowIso, sumMinutes } from "../lib/util";
 import type { Note, Prefs } from "../types";
 
 export default function SettingsPage({
@@ -18,6 +18,9 @@ export default function SettingsPage({
   const fileRef = useRef<HTMLInputElement>(null);
   const [wipeOpen, setWipeOpen] = useState(false);
   const [pending, setPending] = useState<{ notes: Note[]; file: string } | null>(null);
+
+  const distinctHabits = useMemo(() => new Set(notes.map((n) => n.activity)).size, [notes]);
+  const totalTime = useMemo(() => sumMinutes(notes), [notes]);
 
   const exportJson = () => {
     download(
@@ -60,16 +63,21 @@ export default function SettingsPage({
 
   return (
     <div className="space-y-4">
-      <div className="mb-1">
+      <header>
         <h1 className="page-title">Settings</h1>
-        <p className="page-sub mt-0.5">{notes.length} notes stored in this browser</p>
-      </div>
+        <p className="page-sub tnum mt-0.5">
+          {notes.length} {notes.length === 1 ? "entry" : "entries"} · {distinctHabits} habits · {fmtMinutes(totalTime)} stored locally
+        </p>
+      </header>
 
       {/* Appearance */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow)]">
         <p className="section-title mb-3">Appearance</p>
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-[13px] text-[var(--text-2)]">Theme</span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-[13px] font-medium text-[var(--text)]">Theme</p>
+            <p className="text-[12px] text-[var(--muted)]">Choose light, dark, or match your system.</p>
+          </div>
           <Segmented
             value={prefs.theme}
             onChange={(v) => updatePrefs({ theme: v as Prefs["theme"] })}
@@ -84,19 +92,19 @@ export default function SettingsPage({
 
       {/* Backup */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow)]">
-        <p className="section-title mb-1">Backup</p>
-        <p className="mb-3 text-xs leading-5 text-[var(--muted)]">
-          Your notes live only in this browser. Clearing browser data deletes them — keep a backup.
+        <p className="section-title mb-1.5">Backup & export</p>
+        <p className="mb-3.5 text-[12.5px] leading-5 text-[var(--muted)]">
+          Your notes live only in this browser. Clearing site data removes them — export a backup occasionally.
           {prefs.lastBackupAt && (
             <> Last backup {new Date(prefs.lastBackupAt).toLocaleDateString()}.</>
           )}
         </p>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={exportJson} disabled={notes.length === 0}>
-            <Download size={14} /> Export JSON
+            <Download size={13.5} /> Export JSON
           </Button>
           <Button variant="outline" size="sm" onClick={exportCsv} disabled={notes.length === 0}>
-            <Download size={14} /> Export CSV
+            <Download size={13.5} /> Export CSV
           </Button>
           <input
             ref={fileRef}
@@ -110,18 +118,18 @@ export default function SettingsPage({
             }}
           />
           <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-            <Upload size={14} /> Import
+            <Upload size={13.5} /> Import JSON
           </Button>
         </div>
 
         {pending && (
-          <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3">
-            <p className="text-[13px] font-medium text-[var(--text)]">
-              {pending.notes.length} notes found in {pending.file}
+          <div className="mt-3.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] p-3">
+            <p className="tnum text-[13px] font-medium text-[var(--text)]">
+              {pending.notes.length} entries found in {pending.file}
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
               <Button size="sm" onClick={() => void runImport("merge")}>
-                Add to my notes
+                Merge with mine
               </Button>
               <Button size="sm" variant="danger" onClick={() => void runImport("replace")}>
                 Replace everything
@@ -137,19 +145,21 @@ export default function SettingsPage({
       {/* Privacy */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow)]">
         <p className="section-title mb-2">
-          <ShieldCheck size={14} /> Privacy
+          <ShieldCheck size={13} className="text-[var(--accent)]" /> Privacy
         </p>
         <p className="text-[13px] leading-6 text-[var(--text-2)]">
-          Everything you write stays on this device. No account, no server, no tracking, no ads. The app
-          works offline.
+          Everything you log stays on this device in IndexedDB. No accounts, no servers, no analytics, and full offline support.
         </p>
       </section>
 
       {/* Danger */}
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow)]">
-        <p className="section-title mb-3">Danger zone</p>
+        <p className="section-title mb-1.5">Danger zone</p>
+        <p className="mb-3 text-[12.5px] text-[var(--muted)]">
+          Permanently clear every note stored in this browser.
+        </p>
         <Button variant="danger" size="sm" onClick={() => setWipeOpen(true)} disabled={notes.length === 0}>
-          <Trash2 size={14} /> Delete all notes
+          <Trash2 size={13.5} /> Delete all notes
         </Button>
       </section>
 

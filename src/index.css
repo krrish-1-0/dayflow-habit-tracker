@@ -1,62 +1,86 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DayFlow — Design tokens
-   Neutral zinc scale, one restrained accent, hairline borders.
+   DayFlow — Minimal Streak & Habit Studio Tokens
+   Tiered neutral canvas + single calm emerald accent.
    ============================================================ */
 
 :root {
   --bg: #f6f7f9;
   --surface: #ffffff;
-  --surface-2: #f1f2f5;
-  --surface-3: #e2e4e9;
-  --border: rgba(24, 24, 27, 0.08);
-  --border-strong: rgba(24, 24, 27, 0.16);
-  --text: #111113;
-  --text-2: #3f3f46;
-  --muted: #6e6e77;
-  --accent: #5e6ad2;
+  --surface-2: #eff1f4;
+  --surface-hover: #f2f4f7;
+  --surface-3: #dde1e7;
+  --border: rgba(17, 20, 26, 0.08);
+  --border-strong: rgba(17, 20, 26, 0.14);
+  --text: #111318;
+  --text-2: #3c424d;
+  --muted: #68707e;
+  --accent: #059669;
+  --accent-hover: #047857;
   --accent-fg: #ffffff;
-  --accent-soft: rgba(94, 106, 210, 0.11);
-  --ring: #5e6ad2;
+  --accent-soft: rgba(5, 150, 105, 0.09);
+  --accent-border: rgba(5, 150, 105, 0.24);
+  --accent-text: #047857;
+  --ring: #059669;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --bar-muted: #d8dce3;
+  --heat-0: #ebedf0;
+  --heat-1: rgba(5, 150, 105, 0.24);
+  --heat-2: rgba(5, 150, 105, 0.46);
+  --heat-3: rgba(5, 150, 105, 0.72);
+  --heat-4: #059669;
 
-  --shadow: 0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.03);
-  --shadow-md: 0 6px 18px -6px rgb(15 23 42 / 0.08), 0 2px 6px -2px rgb(15 23 42 / 0.04);
-  --shadow-lg: 0 20px 44px -12px rgb(15 23 42 / 0.16), 0 4px 10px -2px rgb(15 23 42 / 0.06);
+  --shadow: 0 1px 2px rgba(17, 20, 26, 0.04);
+  --shadow-md: 0 4px 12px -4px rgba(17, 20, 26, 0.08), 0 1px 2px rgba(17, 20, 26, 0.03);
+  --shadow-lg: 0 18px 40px -12px rgba(17, 20, 26, 0.16), 0 2px 6px rgba(17, 20, 26, 0.05);
 
-  --radius: 14px;
+  --radius: 12px;
 
   font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 .dark {
-  --bg: #08090c;
-  --surface: #111216;
-  --surface-2: #18191f;
-  --surface-3: #272830;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #fafafa;
-  --text-2: #d4d4d8;
-  --muted: #8b8c98;
-  --accent: #7480e8;
-  --accent-fg: #ffffff;
-  --accent-soft: rgba(116, 128, 232, 0.16);
+  --bg: #0f1115;
+  --surface: #15181e;
+  --surface-2: #1c2028;
+  --surface-hover: #1c2028;
+  --surface-3: #2a303b;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --text: #f3f4f6;
+  --text-2: #c5c9d2;
+  --muted: #828a97;
+  --accent: #10b981;
+  --accent-hover: #0ea572;
+  --accent-fg: #052218;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --accent-border: rgba(16, 185, 129, 0.28);
+  --accent-text: #34d399;
+  --ring: #10b981;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --bar-muted: #282e39;
+  --heat-0: #1c2028;
+  --heat-1: rgba(16, 185, 129, 0.22);
+  --heat-2: rgba(16, 185, 129, 0.42);
+  --heat-3: rgba(16, 185, 129, 0.68);
+  --heat-4: #10b981;
 
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.45);
-  --shadow-md: 0 8px 22px -8px rgb(0 0 0 / 0.65);
-  --shadow-lg: 0 24px 52px -14px rgb(0 0 0 / 0.78), 0 4px 12px -2px rgb(0 0 0 / 0.52);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 22px 48px -12px rgba(0, 0, 0, 0.68), 0 2px 8px rgba(0, 0, 0, 0.36);
 }
 
 html {
   background: var(--bg);
   color-scheme: light;
 }
-.dark html,
 html.dark {
   color-scheme: dark;
 }
@@ -65,15 +89,15 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
-  background-image: radial-gradient(ellipse 80% 40% at 50% -10%, var(--accent-soft), transparent 70%);
   color: var(--text);
   font-size: 14px;
   line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Numerals line up in tables and stat tiles */
+/* Crisp tabular alignment for all metrics, streaks, and counts */
 .tnum,
+.tabular-nums,
 input[type="number"],
 table {
   font-variant-numeric: tabular-nums;
@@ -89,7 +113,7 @@ h3,
 h4 {
   margin: 0;
   font-weight: 600;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
@@ -97,7 +121,7 @@ h4 {
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .page-sub {
@@ -109,58 +133,52 @@ h4 {
 .section-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--muted);
-}
-
-.section-hint {
-  font-size: 12px;
   color: var(--muted);
 }
 
 .stat-label {
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
 .stat-value {
   font-size: 22px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 28px;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
 /* ============================================================
-   Surfaces
+   Surfaces & controls
    ============================================================ */
 
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
-  transition: border-color 0.16s ease, box-shadow 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.panel:hover {
+.panel-interactive:hover {
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
 }
 
 button:not(:disabled) {
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
 }
 
 button:not(:disabled):active {
-  transform: scale(0.97);
+  transform: translateY(0.5px);
 }
 
 .hairline-t {
@@ -168,32 +186,32 @@ button:not(:disabled):active {
 }
 
 /* ============================================================
-   Search highlight
+   Search highlight & selection
    ============================================================ */
 
 mark {
   background: var(--accent-soft);
-  color: var(--text);
+  color: var(--accent-text);
   border-radius: 3px;
-  padding: 0 1px;
+  padding: 0 2px;
 }
 
 ::selection {
   background: var(--accent-soft);
+  color: var(--text);
 }
 
 /* ============================================================
-   Focus
+   Focus ring
    ============================================================ */
 
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* ============================================================
-   Scrollbars — thin and unobtrusive
+   Scrollbars — minimal
    ============================================================ */
 
 * {
@@ -201,8 +219,8 @@ mark {
   scrollbar-color: var(--surface-3) transparent;
 }
 *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 *::-webkit-scrollbar-track {
   background: transparent;
@@ -210,16 +228,13 @@ mark {
 *::-webkit-scrollbar-thumb {
   background: var(--surface-3);
   border-radius: 9999px;
-  border: 3px solid transparent;
-  background-clip: content-box;
 }
 *::-webkit-scrollbar-thumb:hover {
   background: var(--border-strong);
-  background-clip: content-box;
 }
 
 /* ============================================================
-   Motion — subtle, and respectful of reduced motion
+   Motion — calm, crisp, reduced-motion respectful
    ============================================================ */
 
 @keyframes df-fade {
@@ -234,18 +249,7 @@ mark {
 @keyframes df-rise {
   from {
     opacity: 0;
-    transform: translateY(4px) scale(0.995);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes df-slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(3px);
   }
   to {
     opacity: 1;
@@ -253,36 +257,28 @@ mark {
   }
 }
 
-@keyframes confetti-fall {
-  0% {
-    transform: translateY(-10px) rotate(0deg);
-    opacity: 1;
+@keyframes df-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  100% {
-    transform: translateY(105vh) rotate(540deg);
-    opacity: 0.5;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .anim-fade {
-  animation: df-fade 0.15s ease-out;
+  animation: df-fade 0.14s ease-out;
 }
 .anim-rise {
-  animation: df-rise 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: df-rise 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .anim-slide-up {
-  animation: df-slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.confetti-piece {
-  animation: confetti-fall 2.6s ease-in forwards;
-  border-radius: 2px;
+  animation: df-slide-up 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .confetti-piece {
-    display: none;
-  }
   *,
   *::before,
   *::after {
@@ -321,17 +317,19 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .recharts-text {
   fill: var(--muted);
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .recharts-cartesian-axis-line,
 .recharts-cartesian-axis-tick-line {
   stroke: var(--border);
 }
 .recharts-default-tooltip {
-  border-radius: 8px !important;
-  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-strong) !important;
   background: var(--surface) !important;
   box-shadow: var(--shadow-lg) !important;
   font-size: 12px !important;
+  color: var(--text) !important;
 }
 .recharts-legend-item-text {
   color: var(--muted) !important;
