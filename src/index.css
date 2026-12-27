@@ -335,3 +335,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   color: var(--muted) !important;
   font-size: 11px;
 }
+
+/* === DayFlow UI/UX Polish Layer (Non-Breaking) === */
+html { overscroll-behavior-y: contain; }
+body { caret-color: var(--accent, #047857); font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, a, [role="button"], input[type="checkbox"] { touch-action: manipulation; transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, color 140ms ease; }
+:where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--ring, var(--accent, #047857)); outline-offset: 2px; }
+@media (pointer: coarse) { button, [role="button"] { min-height: 40px; } }
+@media (forced-colors: active) { :where(button, a, input, textarea):focus-visible { outline: 2px solid Highlight; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
