@@ -349,3 +349,34 @@ button, a, [role="button"], input[type="checkbox"] { touch-action: manipulation;
 
 @media (max-width: 639px) { input, textarea, select { font-size: 16px !important; } }
 
+/* === DayFlow 2026 Deep UI/UX Upgrade === */
+:root {
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: max(5rem, env(safe-area-inset-bottom, 16px));
+}
+html, body, #root {
+  min-height: 100dvh;
+}
+/* Tabular numerals across Recharts ticks, tooltips, streaks, and dates */
+.recharts-text, .recharts-default-tooltip, time, .tabular-nums, .font-mono {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* Prevent flex/grid collapse on mobile Recharts containers */
+.recharts-responsive-container {
+  min-width: 0;
+}
+/* Safe-area bottom padding for mobile composer & bottom navigation */
+nav.fixed.bottom-0, .fixed.bottom-0 {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+@media (pointer: coarse) {
+  button:not(.compact-exempt), [role="button"]:not(.compact-exempt), [role="tab"] {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

@@ -1,5 +1,5 @@
 import { Component, useEffect, useState, type ReactNode } from "react";
-import { ArrowLeftRight, BarChart3, Check, Moon, NotebookPen, Settings as SettingsIcon, Sun } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, BarChart3, Check, Moon, NotebookPen, Settings as SettingsIcon, Sun } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { useNotes } from "./db";
 import { usePrefs } from "./hooks";
@@ -64,6 +64,37 @@ export default function App() {
     return () => mq.removeEventListener("change", sync);
   }, [prefs.theme]);
 
+  // Power-user keyboard navigation: 1-4 tabs, / focus search, n focus composer
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        e.preventDefault();
+        setTab(TABS[Number(e.key) - 1].id);
+      } else if (e.key === "/") {
+        e.preventDefault();
+        setTab("notes");
+        requestAnimationFrame(() => {
+          const search = document.querySelector<HTMLInputElement>('input[type="search"], input[placeholder*="Search" i]');
+          search?.focus();
+        });
+      } else if (e.key.toLowerCase() === "n") {
+        e.preventDefault();
+        setTab("notes");
+        requestAnimationFrame(() => {
+          const composer = document.querySelector<HTMLTextAreaElement>("textarea");
+          composer?.focus();
+        });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   if (!notes) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--bg)]">
@@ -116,7 +147,18 @@ export default function App() {
               </nav>
             </div>
 
-            <button
+            <div className="flex items-center gap-2">
+              <a
+                href="https://my-website-profiles.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+                className="hidden sm:inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[11.5px] font-medium text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                title="Return to Studio Hub"
+              >
+                <ArrowLeft size={12} />
+                Hub
+              </a>
+              <button
               onClick={() => update({ theme: isDark ? "light" : "dark" })}
               aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
               title={isDark ? "Light mode" : "Dark mode"}
@@ -124,6 +166,7 @@ export default function App() {
             >
               {isDark ? <Sun size={14} strokeWidth={1.8} /> : <Moon size={14} strokeWidth={1.8} />}
             </button>
+            </div>
           </div>
         </header>
 
