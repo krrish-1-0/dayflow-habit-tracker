@@ -1,42 +1,47 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DayFlow — Minimal Streak & Habit Studio Tokens
-   Tiered neutral canvas + single calm emerald accent.
+   DayFlow Habit Studio — Sunlit Morning Linen & Streak Amber / Habit Emerald
+   Design System via Web-App-Builder-Skills + WCAG 2.2 AA
    ============================================================ */
 
 :root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eff1f4;
-  --surface-hover: #f2f4f7;
-  --surface-3: #dde1e7;
-  --border: rgba(17, 20, 26, 0.08);
-  --border-strong: rgba(17, 20, 26, 0.14);
-  --text: #111318;
-  --text-2: #3c424d;
-  --muted: #57606f;
+  --bg: #FDFBF5;
+  --chrome: #FAF6EC;
+  --surface: #FFFFFF;
+  --surface-2: #F5F0E4;
+  --surface-hover: #F3EDE0;
+  --surface-3: #E6DEC9;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: #0F172A;
+  --text-2: #334155;
+  --muted: #475569;
   --accent: #047857;
-  --accent-hover: #065f46;
-  --accent-fg: #ffffff;
-  --accent-soft: rgba(5, 150, 105, 0.09);
-  --accent-border: rgba(5, 150, 105, 0.24);
+  --accent-hover: #065F46;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(4, 120, 87, 0.10);
+  --accent-border: rgba(4, 120, 87, 0.28);
   --accent-text: #047857;
+  --streak: #B45309;
+  --streak-soft: rgba(217, 119, 6, 0.12);
   --ring: #047857;
-  --danger: #dc2626;
+  --danger: #DC2626;
   --danger-soft: rgba(220, 38, 38, 0.09);
-  --bar-muted: #d8dce3;
-  --heat-0: #ebedf0;
+  --bar-muted: #E2DAC8;
+  --heat-0: #EFE9DC;
   --heat-1: rgba(5, 150, 105, 0.24);
-  --heat-2: rgba(5, 150, 105, 0.46);
-  --heat-3: rgba(5, 150, 105, 0.72);
+  --heat-2: rgba(5, 150, 105, 0.48);
+  --heat-3: rgba(5, 150, 105, 0.74);
   --heat-4: #047857;
 
-  --shadow: 0 1px 2px rgba(17, 20, 26, 0.04);
-  --shadow-md: 0 4px 12px -4px rgba(17, 20, 26, 0.08), 0 1px 2px rgba(17, 20, 26, 0.03);
-  --shadow-lg: 0 18px 40px -12px rgba(17, 20, 26, 0.16), 0 2px 6px rgba(17, 20, 26, 0.05);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px -4px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
 
-  --radius: 12px;
+  --radius: 14px;
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: max(5rem, env(safe-area-inset-bottom, 16px));
 
   font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -46,80 +51,95 @@
 }
 
 .dark {
-  --bg: #0f1115;
-  --surface: #15181e;
-  --surface-2: #1c2028;
-  --surface-hover: #1c2028;
-  --surface-3: #2a303b;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.13);
-  --text: #f3f4f6;
-  --text-2: #c5c9d2;
-  --muted: #8b94a3;
-  --accent: #10b981;
-  --accent-hover: #0ea572;
-  --accent-fg: #052218;
-  --accent-soft: rgba(16, 185, 129, 0.12);
-  --accent-border: rgba(16, 185, 129, 0.28);
-  --accent-text: #34d399;
-  --ring: #10b981;
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
-  --bar-muted: #282e39;
-  --heat-0: #1c2028;
-  --heat-1: rgba(16, 185, 129, 0.22);
-  --heat-2: rgba(16, 185, 129, 0.42);
-  --heat-3: rgba(16, 185, 129, 0.68);
-  --heat-4: #10b981;
+  --bg: #0D1117;
+  --chrome: #0A0E14;
+  --surface: #151B24;
+  --surface-2: #1C2430;
+  --surface-hover: #212A38;
+  --surface-3: #2E394A;
+  --border: rgba(248, 250, 252, 0.09);
+  --border-strong: rgba(248, 250, 252, 0.18);
+  --text: #F8FAFC;
+  --text-2: #CBD5E1;
+  --muted: #94A3B8;
+  --accent: #10B981;
+  --accent-hover: #059669;
+  --accent-fg: #041D14;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.34);
+  --accent-text: #34D399;
+  --streak: #F59E0B;
+  --streak-soft: rgba(245, 158, 11, 0.14);
+  --ring: #34D399;
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --bar-muted: #283242;
+  --heat-0: #1C2430;
+  --heat-1: rgba(16, 185, 129, 0.24);
+  --heat-2: rgba(16, 185, 129, 0.46);
+  --heat-3: rgba(16, 185, 129, 0.72);
+  --heat-4: #10B981;
 
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
-  --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.48);
-  --shadow-lg: 0 22px 48px -12px rgba(0, 0, 0, 0.68), 0 2px 8px rgba(0, 0, 0, 0.36);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.52);
+  --shadow-lg: 0 22px 48px -12px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.40);
 }
 
 html {
   background: var(--bg);
   color-scheme: light;
+  overscroll-behavior-y: contain;
 }
 html.dark {
   color-scheme: dark;
 }
 
+html, body, #root {
+  min-height: 100dvh;
+}
+
 body {
   margin: 0;
-  min-height: 100dvh;
   background-color: var(--bg);
   color: var(--text);
+  caret-color: var(--accent);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Crisp tabular alignment for all metrics, streaks, and counts */
+/* Tabular alignment for all metrics, streaks, charts, and counts */
 .tnum,
 .tabular-nums,
 input[type="number"],
-table {
-  font-variant-numeric: tabular-nums;
+table,
+time,
+.font-mono,
+.recharts-text,
+.recharts-default-tooltip {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* ============================================================
-   Typography helpers
-   ============================================================ */
+/* WCAG 2.2 SC 2.4.11 Focus Not Obscured */
+a, button, input, textarea, select, .panel {
+  scroll-margin-top: 72px;
+}
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   margin: 0;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text);
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
 }
 
 .page-title {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
   line-height: 28px;
   letter-spacing: -0.025em;
 }
@@ -136,45 +156,43 @@ h4 {
   gap: 6px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .stat-label {
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--muted);
 }
 
 .stat-value {
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 28px;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
-/* ============================================================
-   Surfaces & controls
-   ============================================================ */
-
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .panel-interactive:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
-button:not(:disabled) {
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+button, a, [role="button"], input[type="checkbox"] {
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
 }
 
 button:not(:disabled):active {
@@ -185,13 +203,9 @@ button:not(:disabled):active {
   border-top: 1px solid var(--border);
 }
 
-/* ============================================================
-   Search highlight & selection
-   ============================================================ */
-
 mark {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--streak-soft);
+  color: var(--streak);
   border-radius: 3px;
   padding: 0 2px;
 }
@@ -201,97 +215,36 @@ mark {
   color: var(--text);
 }
 
-/* ============================================================
-   Focus ring
-   ============================================================ */
-
-:focus-visible {
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-
-/* ============================================================
-   Scrollbars — minimal
-   ============================================================ */
 
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--surface-3) transparent;
 }
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-*::-webkit-scrollbar-thumb {
-  background: var(--surface-3);
-  border-radius: 9999px;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--border-strong);
-}
-
-/* ============================================================
-   Motion — calm, crisp, reduced-motion respectful
-   ============================================================ */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 9999px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
 
 @keyframes df-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-
 @keyframes df-rise {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes df-slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.anim-fade {
-  animation: df-fade 0.14s ease-out;
-}
-.anim-rise {
-  animation: df-rise 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.anim-slide-up {
-  animation: df-slide-up 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ============================================================
-   Form controls
-   ============================================================ */
+.anim-fade { animation: df-fade 0.14s ease-out; }
+.anim-rise { animation: df-rise 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-slide-up { animation: df-slide-up 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
 
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
@@ -310,19 +263,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   opacity: 0.5;
 }
 
-/* ============================================================
-   Charts
-   ============================================================ */
-
-.recharts-text {
-  fill: var(--muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.recharts-cartesian-axis-line,
-.recharts-cartesian-axis-tick-line {
-  stroke: var(--border);
-}
+.recharts-text { fill: var(--muted); font-size: 11px; }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--border); }
 .recharts-default-tooltip {
   border-radius: 10px !important;
   border: 1px solid var(--border-strong) !important;
@@ -331,49 +273,36 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   font-size: 12px !important;
   color: var(--text) !important;
 }
-.recharts-legend-item-text {
-  color: var(--muted) !important;
-  font-size: 11px;
-}
+.recharts-legend-item-text { color: var(--muted) !important; font-size: 11px; }
+.recharts-responsive-container { min-width: 0; }
 
-/* === DayFlow UI/UX Polish Layer (Non-Breaking) === */
-html { overscroll-behavior-y: contain; }
-body { caret-color: var(--accent, #047857); font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
-h1, h2, h3 { text-wrap: balance; }
-p, li { text-wrap: pretty; }
-button, a, [role="button"], input[type="checkbox"] { touch-action: manipulation; transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, color 140ms ease; }
-:where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--ring, var(--accent, #047857)); outline-offset: 2px; }
-@media (pointer: coarse) { button, [role="button"] { min-height: 40px; } }
-@media (forced-colors: active) { :where(button, a, input, textarea):focus-visible { outline: 2px solid Highlight; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-
-@media (max-width: 639px) { input, textarea, select { font-size: 16px !important; } }
-
-/* === DayFlow 2026 Deep UI/UX Upgrade === */
-:root {
-  scroll-padding-top: 4.5rem;
-  scroll-padding-bottom: max(5rem, env(safe-area-inset-bottom, 16px));
-}
-html, body, #root {
-  min-height: 100dvh;
-}
-/* Tabular numerals across Recharts ticks, tooltips, streaks, and dates */
-.recharts-text, .recharts-default-tooltip, time, .tabular-nums, .font-mono {
-  font-variant-numeric: tabular-nums lining-nums;
-}
-/* Prevent flex/grid collapse on mobile Recharts containers */
-.recharts-responsive-container {
-  min-width: 0;
-}
-/* Safe-area bottom padding for mobile composer & bottom navigation */
 nav.fixed.bottom-0, .fixed.bottom-0 {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
 }
+
+@media (max-width: 639px) {
+  input, textarea, select { font-size: 16px !important; }
+}
+
 @media (pointer: coarse) {
   button:not(.compact-exempt), [role="button"]:not(.compact-exempt), [role="tab"] {
     min-height: 44px;
   }
 }
+
+@media (forced-colors: active) {
+  :where(button, a, input, textarea):focus-visible { outline: 2px solid Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none !important;

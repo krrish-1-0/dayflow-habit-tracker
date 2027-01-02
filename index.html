@@ -8,22 +8,44 @@
       name="description"
       content="Write a quick note about what you did. DayFlow turns it into streaks, totals and trends — stored privately in your browser."
     />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://dayflow-habit-tracker.vercel.app/" />
+    <meta name="theme-color" content="#FDFBF5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="DayFlow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dayflow-habit-tracker.vercel.app/" />
+    <meta property="og:title" content="DayFlow — Notes that track themselves" />
+    <meta property="og:description" content="Write a quick note about what you did and turn it into streaks, totals, and trends stored privately in your browser." />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "DayFlow Habit Tracker",
+        "url": "https://dayflow-habit-tracker.vercel.app/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "description": "Local-first habit tracker and daily note logger that automatically builds streaks, totals, and trend charts."
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet" />
+    </noscript>
     <script>
-      // Apply the saved theme + accent before first paint to avoid a flash.
       (function () {
         try {
           var raw = localStorage.getItem("dayflow-notes-prefs");
@@ -36,10 +58,6 @@
         } catch (e) {}
       })();
     </script>
-      <meta property="og:type" content="website" />
-    <meta property="og:title" content="DayFlow — Notes that track themselves" />
-    <meta property="og:description" content="DayFlow — Write a quick note about what you did and turn it into streaks, totals, and trends stored privately in your browser." />
-    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <div id="root"></div>

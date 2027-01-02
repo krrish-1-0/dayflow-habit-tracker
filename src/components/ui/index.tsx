@@ -125,7 +125,7 @@ export function Segmented({
 export function EmptyState({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)]/50 px-6 py-12 text-center">
-      <h3 className="text-[13px] font-semibold text-[var(--text)]">{title}</h3>
+      <h2 className="text-[13.5px] font-semibold text-[var(--text)]">{title}</h2>
       {hint && <p className="mt-1 max-w-xs text-[12.5px] leading-5 text-[var(--muted)]">{hint}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>

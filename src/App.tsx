@@ -1,14 +1,15 @@
-import { Component, useEffect, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowLeftRight, BarChart3, Check, Moon, NotebookPen, Settings as SettingsIcon, Sun } from "lucide-react";
+import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowLeftRight, BarChart3, Check, Flame, Moon, NotebookPen, Settings as SettingsIcon, Sun } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { useNotes } from "./db";
 import { usePrefs } from "./hooks";
 import NotesPage from "./pages/NotesPage";
-import TrackPage from "./pages/TrackPage";
-import ComparePage from "./pages/ComparePage";
-import SettingsPage from "./pages/SettingsPage";
 import { Button } from "./components/ui";
 import { cn } from "./utils/cn";
+
+const TrackPage = lazy(() => import("./pages/TrackPage"));
+const ComparePage = lazy(() => import("./pages/ComparePage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 
 type Tab = "notes" | "compare" | "track" | "settings";
 
@@ -40,6 +41,21 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
     }
     return this.props.children;
   }
+}
+
+function PageFallback() {
+  return (
+    <div className="space-y-4 py-6" role="status" aria-label="Loading view">
+      <div className="h-7 w-40 animate-pulse rounded-lg bg-[var(--surface-2)]" />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-2)]" />
+        <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-2)]" />
+        <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-2)]" />
+        <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-2)]" />
+      </div>
+      <div className="h-56 animate-pulse rounded-xl bg-[var(--surface-2)]" />
+    </div>
+  );
 }
 
 /* ---------------------------------------------------------------- app */
@@ -95,51 +111,60 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  if (!notes) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)]">
-        <div className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
-      </div>
-    );
-  }
+  const safeNotes = notes ?? [];
 
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-        {/* quiet top bar */}
-        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-          <div className="mx-auto flex h-13 max-w-[840px] items-center justify-between gap-3 px-4">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-fg)]"
+        >
+          Skip to daily log
+        </a>
+
+        {/* Sunlit Linen / Twilight Slate Topbar */}
+        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--chrome)]/92 backdrop-blur-md">
+          <div className="mx-auto flex h-14 max-w-[860px] items-center justify-between gap-3 px-4">
             <div className="flex items-center gap-5">
               <button
+                type="button"
                 onClick={() => setTab("notes")}
-                className="flex items-center gap-2 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                className="flex cursor-pointer items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[var(--accent-border)]">
-                  <Check size={13} strokeWidth={2.5} />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] shadow-xs">
+                  <Check size={14} strokeWidth={2.7} aria-hidden="true" />
                 </span>
-                <span className="text-[14px] font-semibold tracking-[-0.02em] text-[var(--text)]">
-                  DayFlow
+                <span className="flex flex-col leading-none">
+                  <span className="text-[14.5px] font-bold tracking-[-0.025em] text-[var(--text)]">
+                    DayFlow
+                  </span>
+                  <span className="mt-0.5 hidden items-center gap-1 text-[10px] font-medium text-[var(--streak)] sm:inline-flex">
+                    <Flame size={10} aria-hidden="true" />
+                    Habit Studio
+                  </span>
                 </span>
               </button>
 
               {/* desktop tabs */}
-              <nav className="hidden items-center gap-0.5 sm:flex" aria-label="Main">
+              <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
                 {TABS.map((t) => {
                   const Icon = t.icon;
                   const active = tab === t.id;
                   return (
                     <button
                       key={t.id}
+                      type="button"
                       onClick={() => setTab(t.id)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition-colors",
+                        "relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-colors",
                         active
-                          ? "bg-[var(--surface-2)] text-[var(--text)]"
+                          ? "bg-[var(--accent-soft)] text-[var(--accent-text)] ring-1 ring-inset ring-[var(--accent-border)] font-semibold"
                           : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]",
                       )}
                     >
-                      <Icon size={13.5} strokeWidth={active ? 2 : 1.7} />
+                      <Icon size={14} strokeWidth={active ? 2.2 : 1.75} aria-hidden="true" />
                       {t.label}
                     </button>
                   );
@@ -151,36 +176,41 @@ export default function App() {
               <a
                 href="https://my-website-profiles.vercel.app"
                 target="_blank"
-                rel="noreferrer"
-                className="hidden sm:inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[11.5px] font-medium text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                rel="noopener noreferrer"
+                className="hidden h-9 items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[12px] font-medium text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)] sm:inline-flex"
                 title="Return to Studio Hub"
               >
-                <ArrowLeft size={12} />
+                <ArrowLeft size={12} aria-hidden="true" />
                 Hub
               </a>
               <button
-              onClick={() => update({ theme: isDark ? "light" : "dark" })}
-              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              title={isDark ? "Light mode" : "Dark mode"}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-            >
-              {isDark ? <Sun size={14} strokeWidth={1.8} /> : <Moon size={14} strokeWidth={1.8} />}
-            </button>
+                type="button"
+                onClick={() => update({ theme: isDark ? "light" : "dark" })}
+                aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+                title={isDark ? "Light mode" : "Dark mode"}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                {isDark ? <Sun size={15} strokeWidth={1.9} aria-hidden="true" /> : <Moon size={15} strokeWidth={1.9} aria-hidden="true" />}
+              </button>
             </div>
           </div>
         </header>
 
         {/* page */}
-        <main key={tab} className="anim-rise mx-auto max-w-[840px] px-4 pb-24 pt-6 sm:pb-14 sm:pt-8">
-          {tab === "notes" && <NotesPage notes={notes} />}
-          {tab === "compare" && <ComparePage notes={notes} />}
-          {tab === "track" && <TrackPage notes={notes} />}
-          {tab === "settings" && <SettingsPage notes={notes} prefs={prefs} updatePrefs={update} />}
+        <main id="main-content" key={tab} className="anim-rise mx-auto max-w-[860px] px-4 pb-24 pt-6 sm:pb-14 sm:pt-8">
+          {tab === "notes" && <NotesPage notes={safeNotes} />}
+          {tab !== "notes" && (
+            <Suspense fallback={<PageFallback />}>
+              {tab === "compare" && <ComparePage notes={safeNotes} />}
+              {tab === "track" && <TrackPage notes={safeNotes} />}
+              {tab === "settings" && <SettingsPage notes={safeNotes} prefs={prefs} updatePrefs={update} />}
+            </Suspense>
+          )}
         </main>
 
         {/* mobile tabs */}
         <nav
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[var(--border)] bg-[var(--surface)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[var(--border)] bg-[var(--chrome)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"
           aria-label="Main mobile"
         >
           {TABS.map((t) => {
@@ -189,17 +219,18 @@ export default function App() {
             return (
               <button
                 key={t.id}
+                type="button"
                 onClick={() => setTab(t.id)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-h-14 flex-col items-center justify-center gap-1 text-[10.5px] font-medium transition-colors",
-                  active ? "text-[var(--accent-text)]" : "text-[var(--muted)]",
+                  "relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+                  active ? "text-[var(--accent-text)] font-semibold" : "text-[var(--muted)]",
                 )}
               >
                 {active && (
-                  <span className="absolute inset-x-5 top-0 h-[2px] rounded-b-full bg-[var(--accent)]" />
+                  <span className="absolute inset-x-5 top-0 h-[2.5px] rounded-b-full bg-[var(--accent)]" />
                 )}
-                <Icon size={18} strokeWidth={active ? 2 : 1.6} />
+                <Icon size={18} strokeWidth={active ? 2.1 : 1.7} aria-hidden="true" />
                 {t.label}
               </button>
             );
